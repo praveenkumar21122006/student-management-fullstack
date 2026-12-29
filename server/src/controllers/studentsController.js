@@ -1,4 +1,4 @@
-import { pool, verifyDatabaseConnection } from '../config/db.js';
+import { pool, verifyDatabaseConnection, LIKE_CONDITION } from '../config/db.js';
 import { AppError } from '../middleware/errorHandler.js';
 
 const SELECT_COLUMNS = 'id, name, email, age, course, created_at, updated_at';
@@ -38,7 +38,7 @@ export async function getMeta(_req, res) {
     FROM students
   `);
   const [courseRows] = await pool.query(
-    'SELECT DISTINCT course FROM students WHERE course IS NOT NULL AND course <> "" ORDER BY course ASC'
+    "SELECT DISTINCT course FROM students WHERE course IS NOT NULL AND course <> '' ORDER BY course ASC"
   );
   res.json({
     success: true,
@@ -68,7 +68,7 @@ export async function getStudents(req, res) {
 
   if (typeof search === 'string' && search.trim()) {
     const term = `%${escapeLike(search.trim())}%`;
-    conditions.push('(name LIKE ? ESCAPE "\\\\" OR email LIKE ? ESCAPE "\\\\" OR course LIKE ? ESCAPE "\\\\")');
+    conditions.push(LIKE_CONDITION);
     params.push(term, term, term);
   }
 
@@ -149,6 +149,7 @@ export async function updateStudent(req, res) {
   }
   if (!assignments.length) throw new AppError(400, 'No valid fields provided to update');
 
+  assignments.push('updated_at = NOW()');
   await pool.query(`UPDATE students SET ${assignments.join(', ')} WHERE id = ?`, [...values, id]);
   const [rows] = await pool.query(`SELECT ${SELECT_COLUMNS} FROM students WHERE id = ?`, [id]);
   res.json({ success: true, data: rows[0] });

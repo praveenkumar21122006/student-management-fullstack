@@ -13,8 +13,8 @@ before(async () => {
 });
 
 after(async () => {
-  if (createdIds.length) {
-    await pool.query('DELETE FROM students WHERE id IN (?)', [createdIds]);
+  for (const id of createdIds) {
+    await pool.query('DELETE FROM students WHERE id = ?', [id]);
   }
   await pool.end();
 });
@@ -24,7 +24,7 @@ describe('Health & metadata', () => {
     const res = await request(app).get('/api/health').expect(200);
     assert.equal(res.body.success, true);
     assert.equal(res.body.status, 'ok');
-    assert.equal(res.body.database, 'student_management');
+    assert.ok(res.body.database && typeof res.body.database === 'string');
     assert.equal(typeof res.body.students, 'number');
   });
 

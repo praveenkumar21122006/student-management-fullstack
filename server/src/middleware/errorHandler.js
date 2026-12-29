@@ -22,10 +22,10 @@ export function errorHandler(err, req, res, _next) {
   if (err.type === 'entity.parse.failed') {
     status = 400;
     message = 'Invalid JSON body';
-  } else if (err.code === 'ER_DUP_ENTRY') {
+  } else if (err.code === 'ER_DUP_ENTRY' || err.code === '23505') {
     status = 409;
     message = 'A student with this email already exists';
-  } else if (err.code === 'ER_NO_SUCH_TABLE' || err.code === 'ER_BAD_DB_ERROR') {
+  } else if (err.code === 'ER_NO_SUCH_TABLE' || err.code === 'ER_BAD_DB_ERROR' || err.code === '42P01') {
     status = 503;
     message = 'Database is not initialized. Run npm run db:setup';
   } else if (err.code === 'ER_DATA_TOO_LONG') {
