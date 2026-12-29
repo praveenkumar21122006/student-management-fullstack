@@ -1,0 +1,23 @@
+{
+  "name": "student-management-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Student Management System (React, Node.js, Express, MySQL)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=client",
+    "start": "npm run start --workspace=server",
+    "db:setup": "npm run db:setup --workspace=server",
+    "db:seed": "npm run db:seed --workspace=server",
+    "test": "npm run test --workspace=server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
