@@ -126,7 +126,7 @@ The MySQL container is initialized with `server/db/schema.sql` and `server/db/se
 
 ### Vercel (already deployed)
 
-`vercel.json` builds the React app, serves static assets, and routes `/api/*` to the Express server as a serverless function. Set `DATABASE_URL` (e.g. Neon PostgreSQL) in the Vercel project; `server/src/vercel.js` runs the idempotent schema check on cold start. The GitHub repo is connected for automatic deployments on push.
+`vercel.json` builds the React app into `client/dist` (served as static files) and rewrites non-static requests to the Express serverless function in `api/index.js`. Set `DATABASE_URL` (e.g. Neon PostgreSQL) in the Vercel project; `api/index.js` runs the idempotent schema check on cold start. The GitHub repo is connected for automatic deployments on push.
 
 ### Other cloud hosting (Render, Railway, Fly.io, AWS, etc.)
 

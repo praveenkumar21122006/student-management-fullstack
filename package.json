@@ -2,6 +2,7 @@
   "name": "student-management-fullstack",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Full-stack Student Management System (React, Node.js, Express, MySQL)",
   "workspaces": [
     "server",
