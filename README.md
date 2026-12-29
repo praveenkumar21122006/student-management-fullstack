@@ -4,9 +4,11 @@ A complete full-stack student directory built with **React.js**, **Node.js**, **
 
 ## Live Demo
 
-**https://nodes-dinner-preservation-arrangement.trycloudflare.com**
+**https://student-management-fullstack-one.vercel.app** (Vercel production deployment, connected to this GitHub repo — auto-deploys on push)
 
-> Served from this machine through a free Cloudflare quick tunnel (temporary URL — available while this session's server and tunnel are running). Locally: **http://localhost:5000** (built app + API) or **http://localhost:5174** (Vite dev server with `/api` proxy).
+Local development: **http://localhost:5000** (built app + API) or **http://localhost:5174** (Vite dev server with `/api` proxy).
+
+The backend transparently supports **MySQL/MariaDB** locally (via `DB_*` variables) and **PostgreSQL** in hosted environments (when `DATABASE_URL` is set), using the same SQL queries and API.
 
 ## Features
 
@@ -122,9 +124,13 @@ docker compose up --build -d
 
 The MySQL container is initialized with `server/db/schema.sql` and `server/db/seed.sql` on first start and data persists in a named volume.
 
-### Cloud hosting (Render, Railway, Fly.io, AWS, etc.)
+### Vercel (already deployed)
 
-1. Provision a managed MySQL database and set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+`vercel.json` builds the React app, serves static assets, and routes `/api/*` to the Express server as a serverless function. Set `DATABASE_URL` (e.g. Neon PostgreSQL) in the Vercel project; `server/src/vercel.js` runs the idempotent schema check on cold start. The GitHub repo is connected for automatic deployments on push.
+
+### Other cloud hosting (Render, Railway, Fly.io, AWS, etc.)
+
+1. Provision a managed MySQL database and set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` (or set `DATABASE_URL` for PostgreSQL).
 2. Set `NODE_ENV=production` and `PORT` (default `5000`).
 3. Build with `npm install && npm run build`, start with `npm start`.
 4. Express serves both the API and the built React app on the same port.
